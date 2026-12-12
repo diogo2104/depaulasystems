@@ -1,6 +1,6 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
-import { ExternalLink, Github, Zap } from 'lucide-react';
+import { Github, Zap } from 'lucide-react';
 
 export function Portfolio() {
   const ref = useRef(null);
@@ -9,39 +9,45 @@ export function Portfolio() {
 
   const projects = [
     {
-      title: 'Sistema de Gestão Empresarial',
-      category: 'Software Desktop',
-      description: 'Plataforma completa para gestão de recursos empresariais com módulos integrados',
+      title: 'SecureTask API',
+      category: 'Backend Rust',
+      description: 'API REST demonstrativa de tarefas com autenticação JWT e PostgreSQL.',
+      repository: 'https://github.com/diogo2104/securetask-rust-api',
       image: 'https://images.unsplash.com/photo-1625459201773-9b2386f53ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvZGUlMjBzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDF8fHx8MTc3MTUyMjkwNXww&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
-      title: 'App de Delivery',
-      category: 'Aplicativo Móvel',
-      description: 'Aplicativo multiplataforma para pedidos e entregas em tempo real',
+      title: 'ChocaFácil Mobile',
+      category: 'Aplicativo Android',
+      description: 'Acompanhamento offline de chocagens com Expo e SQLite.',
+      repository: 'https://github.com/diogo2104/chocafacil-mobile',
       image: 'https://images.unsplash.com/photo-1760842543713-108c3cadbba1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB0ZWNobm9sb2d5JTIwY2lyY3VpdCUyMGJvYXJkfGVufDF8fHx8MTc3MTUyMjkwNXww&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
-      title: 'Portal E-commerce',
+      title: 'Projeto Embras',
       category: 'Aplicação Web',
-      description: 'Loja virtual moderna com checkout otimizado e painel administrativo',
+      description: 'Gerenciamento de publicidades com Angular, Rails e PostgreSQL.',
+      repository: 'https://github.com/diogo2104/projeto-embras',
       image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwbWFjaGluZSUyMGxlYXJuaW5nfGVufDF8fHx8MTc3MTUwNjkyM3ww&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
-      title: 'Sistema de IA para Análise de Dados',
-      category: 'Machine Learning',
-      description: 'Plataforma de análise preditiva usando algoritmos de IA avançados',
+      title: 'Estruturador de Dados',
+      category: 'Protótipo React',
+      description: 'Interface demonstrativa de arquivos, indicadores e assistente; sem integração de IA.',
+      repository: 'https://github.com/diogo2104/Estruturador-de-dados',
       image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwbWFjaGluZSUyMGxlYXJuaW5nfGVufDF8fHx8MTc3MTUwNjkyM3ww&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
-      title: 'Automação de Marketing',
-      category: 'Automação',
-      description: 'Script inteligente para automação de campanhas e análise de métricas',
+      title: 'Sistema de Vendas React',
+      category: 'Gestão comercial',
+      description: 'Interface React com backend PHP/MySQL em revisão.',
+      repository: 'https://github.com/diogo2104/Sistemas-de-Vendas-React',
       image: 'https://images.unsplash.com/photo-1625459201773-9b2386f53ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvZGUlMjBzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDF8fHx8MTc3MTUyMjkwNXww&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
-      title: 'Dashboard Analytics',
-      category: 'Aplicação Web',
-      description: 'Painel interativo para visualização de dados em tempo real',
+      title: 'Portal Lagoinha',
+      category: 'Site institucional',
+      description: 'Projeto de conteúdo regional em HTML, CSS e JavaScript.',
+      repository: 'https://github.com/diogo2104/Site-PortalLagoinha',
       image: 'https://images.unsplash.com/photo-1760842543713-108c3cadbba1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB0ZWNobm9sb2d5JTIwY2lyY3VpdCUyMGJvYXJkfGVufDF8fHx8MTc3MTUyMjkwNXww&ixlib=rb-4.1.0&q=80&w=1080'
     }
   ];
@@ -95,7 +101,7 @@ export function Portfolio() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               onHoverStart={() => setHoveredIndex(index)}
               onHoverEnd={() => setHoveredIndex(null)}
-              className="group relative cursor-pointer"
+              className="group relative"
             >
               {/* Card */}
               <div className="relative h-full bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300">
@@ -103,7 +109,9 @@ export function Portfolio() {
                 <div className="relative h-48 overflow-hidden">
                   <motion.img
                     src={project.image}
-                    alt={project.title}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                     animate={{
                       scale: hoveredIndex === index ? 1.1 : 1
@@ -119,27 +127,6 @@ export function Portfolio() {
                     </span>
                   </div>
 
-                  {/* Hover Overlay */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: hoveredIndex === index ? 1 : 0 }}
-                    className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 backdrop-blur-sm flex items-center justify-center gap-4"
-                  >
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"
-                    >
-                      <ExternalLink className="w-5 h-5 text-slate-900" />
-                    </motion.button>
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"
-                    >
-                      <Github className="w-5 h-5 text-slate-900" />
-                    </motion.button>
-                  </motion.div>
                 </div>
 
                 {/* Content */}
@@ -150,11 +137,12 @@ export function Portfolio() {
                   <p className="text-gray-400 mb-4 text-sm leading-relaxed">
                     {project.description}
                   </p>
+                  <a href={project.repository} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-2 text-cyan-300 underline focus-visible:outline focus-visible:outline-2" aria-label={`Ver código de ${project.title} no GitHub`}><Github size={18} /> Ver repositório</a>
                 </div>
 
                 {/* Shine Effect */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
                   initial={{ x: '-100%' }}
                   animate={{ x: hoveredIndex === index ? '100%' : '-100%' }}
                   transition={{ duration: 0.6 }}
