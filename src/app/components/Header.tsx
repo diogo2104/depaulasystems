@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import logoSquare from '../../assets/e595001b9b0c5909f7db3a0ecd4ecf9411136b27.png';
@@ -10,16 +10,28 @@ interface HeaderProps {
 export function Header({ scrolled }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        document.getElementById('mobile-menu-toggle')?.focus();
+      }
+    };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [mobileMenuOpen]);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       setMobileMenuOpen(false);
     }
   };
 
   const navItems = [
-    { label: 'Inicio', id: 'hero' },
+    { label: 'Início', id: 'hero' },
     { label: 'Sobre', id: 'services' },
     { label: 'Portfólio', id: 'portfolio' },
     { label: 'Contato', id: 'contact' }
@@ -38,8 +50,8 @@ export function Header({ scrolled }: HeaderProps) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <motion.div 
-            className="flex items-center gap-2 cursor-pointer"
+          <motion.button type="button" aria-label="Ir para o início"
+            className="flex items-center gap-2 cursor-pointer text-left"
             whileHover={{ scale: 1.05 }}
             onClick={() => scrollToSection('hero')}
           >
@@ -52,10 +64,10 @@ export function Header({ scrolled }: HeaderProps) {
               <h1 className="text-lg font-bold text-white">De Paula Systems</h1>
               <p className="text-xs text-cyan-400">Software e Tecnologia</p>
             </div>
-          </motion.div>
+          </motion.button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <motion.button
                 key={item.id}
@@ -71,6 +83,11 @@ export function Header({ scrolled }: HeaderProps) {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
             className="md:hidden text-white p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -88,7 +105,7 @@ export function Header({ scrolled }: HeaderProps) {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-slate-900/95 backdrop-blur-lg border-t border-cyan-500/20"
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <nav id="mobile-navigation" aria-label="Navegação móvel" className="container mx-auto px-4 py-4 flex flex-col gap-4">
               {navItems.map((item) => (
                 <motion.button
                   key={item.id}
