@@ -1,5 +1,11 @@
 # De Paula Systems — Site institucional
 
+**Resumo técnico:** Site institucional React/TypeScript com componentes reutilizáveis.
+
+**Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/depaulasystems/pull/5) · [CI](https://github.com/diogo2104/depaulasystems/actions)
+
+**Validação (17/12/2026):** A revisão contém testes isolados do formulário de contato (3/3 registrados); build e comportamento no navegador pendentes. As alterações do PR não equivalem a uma versão homologada.
+
 Site institucional da De Paula Systems, empresa dedicada ao desenvolvimento de software e soluções digitais para negócios.
 
 ## Objetivo
