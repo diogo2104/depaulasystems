@@ -1,10 +1,12 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
-import { Mail, Instagram, Linkedin, MessageCircle, Send, MapPin, Phone, Clock } from 'lucide-react';
+import { contactMailto } from '../lib/contactMail';
+import { Mail, Instagram, Linkedin, MessageCircle, Send, MapPin, Clock } from 'lucide-react';
 
 export function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,8 +15,13 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Add form submission logic here
+    const draft = contactMailto(formData);
+    if (!draft) {
+      setFormError('Preencha todos os campos sem deixar apenas espaços.');
+      return;
+    }
+    setFormError('');
+    window.location.href = draft;
   };
 
   const socialLinks = [
@@ -49,16 +56,10 @@ export function Contact() {
       href: 'mailto:depaula.systems@gmail.com'
     },
     {
-      icon: Phone,
-      label: 'Telefone',
-      value: '+55 (11) 99999-9999',
-      href: 'tel:+5511999999999'
-    },
-    {
       icon: MapPin,
       label: 'Localização',
       value: 'São Paulo, Brasil',
-      href: '#'
+      href: undefined
     },
     {
       icon: Clock,
@@ -117,9 +118,11 @@ export function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">Envie uma Mensagem</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">Prepare uma mensagem por e-mail</h3>
               
+              <p className="mb-4 text-sm text-gray-300">O formulário abre seu aplicativo de e-mail. Revise e envie a mensagem por lá; nenhum dado é enviado automaticamente pelo site.</p>
               <form onSubmit={handleSubmit} className="space-y-6">
+                {formError && <p role="alert" className="text-sm text-red-300">{formError}</p>}
                 <div>
                   <label htmlFor="name" className="block text-gray-300 mb-2 font-medium">
                     Nome
@@ -127,6 +130,8 @@ export function Contact() {
                   <input
                     type="text"
                     id="name"
+                    autoComplete="name"
+                    maxLength={120}
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all"
@@ -142,6 +147,8 @@ export function Contact() {
                   <input
                     type="email"
                     id="email"
+                    autoComplete="email"
+                    maxLength={254}
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="w-full px-4 py-3 bg-slate-900/50 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all"
@@ -156,6 +163,7 @@ export function Contact() {
                   </label>
                   <textarea
                     id="message"
+                    maxLength={1500}
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     rows={5}
@@ -172,7 +180,7 @@ export function Contact() {
                   className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-4 rounded-lg font-bold shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   <Send className="w-5 h-5" />
-                  Enviar Mensagem
+                  Abrir e-mail
                 </motion.button>
               </form>
             </div>

@@ -13,17 +13,21 @@ export default function App() {
       setScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <div className="min-h-screen bg-slate-950">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:text-black focus:p-3">Pular para o conteúdo</a>
       <Header scrolled={scrolled} />
-      <Hero />
-      <Services />
-      <Portfolio />
-      <Contact />
+      <main id="conteudo" tabIndex={-1}>
+        <Hero />
+        <Services />
+        <Portfolio />
+        <Contact />
+      </main>
     </div>
   );
 }
