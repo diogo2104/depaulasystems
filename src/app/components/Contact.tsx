@@ -1,10 +1,12 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
+import { contactMailto } from '../lib/contactMail';
 import { Mail, Instagram, Linkedin, MessageCircle, Send, MapPin, Clock } from 'lucide-react';
 
 export function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,9 +15,13 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent('Contato pelo site De Paula Systems');
-    const body = encodeURIComponent(`Nome: ${formData.name.trim()}\nE-mail: ${formData.email.trim()}\n\n${formData.message.trim()}`);
-    window.location.href = `mailto:depaula.systems@gmail.com?subject=${subject}&body=${body}`;
+    const draft = contactMailto(formData);
+    if (!draft) {
+      setFormError('Preencha todos os campos sem deixar apenas espaços.');
+      return;
+    }
+    setFormError('');
+    window.location.href = draft;
   };
 
   const socialLinks = [
@@ -116,6 +122,7 @@ export function Contact() {
               
               <p className="mb-4 text-sm text-gray-300">O formulário abre seu aplicativo de e-mail. Revise e envie a mensagem por lá; nenhum dado é enviado automaticamente pelo site.</p>
               <form onSubmit={handleSubmit} className="space-y-6">
+                {formError && <p role="alert" className="text-sm text-red-300">{formError}</p>}
                 <div>
                   <label htmlFor="name" className="block text-gray-300 mb-2 font-medium">
                     Nome
